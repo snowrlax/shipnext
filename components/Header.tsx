@@ -11,7 +11,7 @@ const navLinks = [
 export default function Header() {
   return (
     <header className="sticky top-0 z-40 w-full backdrop-blur bg-base-100/80 border-b border-base-200/60">
-      <nav className="navbar max-w-7xl mx-auto px-4">
+      <nav className="navbar max-w-[1100px] h-14 mx-auto px-4">
         {/* Left: hamburger (mobile) + logo */}
         <div className="navbar-start">
           <div className="dropdown">
@@ -99,7 +99,7 @@ export default function Header() {
           <div className="hidden lg:flex">
             <ButtonSignIn />
           </div>
-          <Link href="#pricing" className="btn btn-primary btn-sm">
+          <Link href="#pricing" className="btn btn-primary btn-sm hidden lg:flex">
             Get Started
           </Link>
         </div>
