@@ -1,5 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import config from "@/config";
+import { auth, signOut } from "@/auth";
 import ButtonSignIn from "@/components/ButtonSignIn";
 
 const navLinks = [
@@ -8,7 +10,9 @@ const navLinks = [
   { href: "#faq", label: "FAQ" },
 ] as const;
 
-export default function Header() {
+export default async function Header() {
+  const session = await auth();
+
   return (
     <header className="sticky top-0 z-40 w-full backdrop-blur bg-base-100/80 border-b border-base-200/60">
       <nav className="navbar max-w-[1100px] h-14 mx-auto px-4">
@@ -51,12 +55,25 @@ export default function Header() {
                 </li>
               ))}
               <li className="mt-2">
-                <Link
-                  href={config.auth.loginUrl}
-                  className="text-base font-medium py-2"
-                >
-                  Sign In
-                </Link>
+                {session?.user ? (
+                  <form
+                    action={async () => {
+                      "use server";
+                      await signOut({ redirectTo: "/" });
+                    }}
+                  >
+                    <button type="submit" className="text-base font-medium py-2 w-full text-left">
+                      Sign Out
+                    </button>
+                  </form>
+                ) : (
+                  <Link
+                    href={config.auth.loginUrl}
+                    className="text-base font-medium py-2"
+                  >
+                    Sign In
+                  </Link>
+                )}
               </li>
             </ul>
           </div>
@@ -96,12 +113,41 @@ export default function Header() {
 
         {/* Right: CTAs */}
         <div className="navbar-end gap-2">
-          <div className="hidden lg:flex">
-            <ButtonSignIn />
-          </div>
-          <Link href="#pricing" className="btn btn-primary btn-sm hidden lg:flex">
-            Get Started
-          </Link>
+          {session?.user ? (
+            <div className="hidden lg:flex items-center gap-3">
+              <div className="flex items-center gap-2">
+                {session.user.image && (
+                  <Image
+                    src={session.user.image}
+                    alt={session.user.name ?? "User"}
+                    width={28}
+                    height={28}
+                    className="rounded-full"
+                  />
+                )}
+                <span className="text-sm font-medium">{session.user.name}</span>
+              </div>
+              <form
+                action={async () => {
+                  "use server";
+                  await signOut({ redirectTo: "/" });
+                }}
+              >
+                <button type="submit" className="btn btn-ghost btn-sm">
+                  Sign Out
+                </button>
+              </form>
+            </div>
+          ) : (
+            <>
+              <div className="hidden lg:flex">
+                <ButtonSignIn />
+              </div>
+              <Link href="#pricing" className="btn btn-primary btn-sm hidden lg:flex">
+                Get Started
+              </Link>
+            </>
+          )}
         </div>
       </nav>
     </header>
