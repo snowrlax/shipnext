@@ -1,4 +1,6 @@
 import { Globe } from "lucide-react";
+import SectionWrapper from "./SectionWrapper";
+import Image from "next/image";
 
 const features = [
   {
@@ -39,9 +41,9 @@ const features = [
 
 export default function FeaturesListicle() {
   return (
-    <section id="features" className="py-24 bg-base-100">
-      <div className="max-w-5xl mx-auto px-8">
-        <h2 className="text-3xl font-bold text-center mb-4">
+    <section id="features" className="py-24 sm:py-32">
+      <SectionWrapper className="px-6">
+        {/* <h2 className="text-3xl font-bold text-center mb-4">
           Everything you need to ship fast
         </h2>
         <p className="text-center text-base-content/60 mb-12 max-w-xl mx-auto">
@@ -61,8 +63,32 @@ export default function FeaturesListicle() {
               </div>
             </div>
           ))}
-        </div>
-      </div>
+        </div> */}
+
+        {Array.from({ length: 4 }).map((_, index) => (
+          <div key={index} className="mt-16 first:mt-0 grid items-center gap-12 lg:grid-cols-2 lg:gap-20 even:[&>div:first-child]:order-last">
+            <div className="">
+              <p className="mb-3 text-[13px] font-medium uppercase tracking-widest text-zinc-400">
+                Quick access
+              </p>
+              <h2 className="font-[family-name:var(--font-gabarito)] text-[28px] leading-tight font-bold tracking-tight sm:text-[32px]">
+                Everything you need to ship fast
+              </h2>
+              <p className="mt-4 text-base text-zinc-600">
+                Stop reinventing the wheel. Focus on what makes your product unique.
+              </p>
+            </div>
+            <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50">
+              <Image src={"https://www.tinyshots.app/landing/quick-access.webp"}
+                alt="Quick access"
+                width={400}
+                height={400}
+                className="w-full"
+              />
+            </div>
+          </div>
+        ))}
+      </SectionWrapper>
     </section>
   );
 }

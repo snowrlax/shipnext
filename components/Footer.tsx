@@ -1,26 +1,25 @@
 import Link from "next/link";
 import config from "@/config";
+import SectionWrapper from "./SectionWrapper";
+import Image from "next/image";
 
 export default function Footer() {
   return (
-    <footer className="footer footer-horizontal bg-base-200 text-base-content p-10">
-      <nav>
-        <h6 className="footer-title">Product</h6>
-        <Link href="#features" className="link link-hover">Features</Link>
-        <Link href="#pricing" className="link link-hover">Pricing</Link>
-        <Link href="#faq" className="link link-hover">FAQ</Link>
-      </nav>
-      <nav>
-        <h6 className="footer-title">Legal</h6>
-        <Link href="/tos" className="link link-hover">Terms of Service</Link>
-        <Link href="/privacy" className="link link-hover">Privacy Policy</Link>
-      </nav>
-      <aside>
-        <p>
-          Copyright &copy; {new Date().getFullYear()} {config.appName}. All
-          rights reserved.
-        </p>
-      </aside>
+    <footer className="border-t border-zinc-100 py-8">
+      <SectionWrapper className="flex flex-col items-center gap-4 px-6 text-[13px] text-zinc-400 sm:flex-row sm:justify-between">
+        <div className="flex items-center gap-2.5">
+          <Image src={"https://www.tinyshots.app/favicon-96x96.png"} alt="Logo" width={400} height={400} className="h-5 w-5 rounded-md" />
+          <span className="font-[family-name:var(--font-gabarito)] font-bold tracking-tight text-zinc-500">VectorFast</span>
+        </div>
+        <aside className="flex items-center gap-6">
+          <p>
+            Copyright &copy; {new Date().getFullYear()} {config.appName}. All
+            rights reserved.
+          </p>
+          <Link href="/tos" className="link link-hover">Terms of Service</Link>
+          <Link href="/privacy" className="link link-hover">Privacy Policy</Link>
+        </aside>
+      </SectionWrapper>
     </footer>
   );
 }

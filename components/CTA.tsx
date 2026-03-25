@@ -1,17 +1,19 @@
+import Image from "next/image";
+import ButtonLead from "./ButtonLead";
+
 export default function CTA() {
   return (
-    <section className="py-24 bg-primary text-primary-content">
-      <div className="max-w-3xl mx-auto px-8 text-center">
-        <h2 className="text-3xl font-bold mb-4">
+    <section className="pt-6 pb-24 sm:pt-8 sm:pb-32">
+      <div className="mx-auto max-w-lg px-6 text-center">
+        <Image src={"https://www.tinyshots.app/favicon-96x96.png"} alt="App Logo" width={400} height={400} className="mx-auto mb-8 h-16 w-16 rounded-2xl shadow-lg shadow-zinc-200/50" />
+        <h2 className="font-[family-name:var(--font-gabarito)] text-lg font-bold tracking-tight sm:text-[32px]">
           Stop wasting time on boilerplate
         </h2>
-        <p className="text-lg opacity-80 mb-8">
+        <p className="mt-3 text-base text-zinc-500">
           Launch your SaaS in days, not months. Join hundreds of makers who
           shipped faster.
         </p>
-        <a href="#pricing" className="btn btn-secondary btn-wide">
-          Get Started
-        </a>
+        <ButtonLead className="mt-8" />
       </div>
     </section>
   );
