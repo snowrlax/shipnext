@@ -15,8 +15,8 @@ export default async function Header() {
   const session = await auth();
 
   return (
-    <header className="sticky top-0 z-40 w-full backdrop-blur bg-base-100/80 border-b border-base-200/60">
-      <nav className="fixed top-0 z-50 w-full border-b border-zinc-100 bg-white/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 w-full">
+      <nav className="fixed top-0 z-50 w-full border-b border-base-content/5 bg-base-100/80 backdrop-blur-xl">
         <SectionWrapper className="navbar h-14">
           {/* Left: hamburger (mobile) + logo */}
           <div className="navbar-start">
@@ -44,7 +44,7 @@ export default async function Header() {
               </div>
               <ul
                 tabIndex={0}
-                className="dropdown-content menu menu-sm bg-base-100 rounded-box z-50 mt-3 w-56 p-3 shadow-lg border border-base-200/60"
+                className="dropdown-content menu menu-sm bg-base-200 rounded-box z-50 mt-3 w-56 p-3 shadow-lg border border-base-content/5"
               >
                 {navLinks.map((link) => (
                   <li key={link.href}>

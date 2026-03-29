@@ -1,12 +1,14 @@
 import config from "@/config";
 import ButtonLead from "./ButtonLead";
+import Image from "next/image";
+import { images } from "@/public";
 
 export default function Hero() {
   return (
-    <section className="pt-18 pb-6 sm:pt-22 sm:pb-10">
-      <div className="mx-auto max-w-[1100px] px-2 sm:px-6 flex flex-col justify-center items-center">
-        <h1 className="text-5xl font-bold">{config.appName}</h1>
-        <p className="py-6 text-lg text-base-content/70">
+    <section id="hero" className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-center gap-16 lg:gap-20 lg:items-start px-8 py-8 lg:py-20 pb-20 lg:pb-24">
+      <div className="flex flex-col gap-10 lg:gap-14 items-center justify-center text-center lg:text-left lg:items-start">
+        <h1 className="font-extrabold text-4xl lg:text-6xl tracking-tight md:-mb-4 flex flex-col gap-3 items-center lg:items-start">{config.appTagline}</h1>
+        <p className="text-lg opacity-80 leading-relaxed text-base-content/70">
           {config.appDescription || "Build your SaaS faster than ever. Ship in days, not months."}
         </p>
         {/* <blockquote className="text-center text-2xl font-semibold text-gray-900 italic">
@@ -18,6 +20,10 @@ export default function Hero() {
           </blockquote> */}
         <ButtonLead />
       </div>
+      <div className="relative max-md:-m-4 lg:w-full">
+        <Image src={images.heroImage} className="w-full max-w-xl ml-auto" fetchPriority="high" height={1000} width={1000} alt="Hero Image" />
+      </div>
+
     </section>
   );
 }

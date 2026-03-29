@@ -68,17 +68,17 @@ export default function FeaturesListicle() {
         {Array.from({ length: 4 }).map((_, index) => (
           <div key={index} className="mt-16 first:mt-0 grid items-center gap-12 lg:grid-cols-2 lg:gap-20 even:[&>div:first-child]:order-last">
             <div className="">
-              <p className="mb-3 text-[13px] font-medium uppercase tracking-widest text-zinc-400">
+              <p className="mb-3 text-[13px] font-medium uppercase tracking-widest text-base-content/50">
                 Quick access
               </p>
               <h2 className="font-[family-name:var(--font-gabarito)] text-[28px] leading-tight font-bold tracking-tight sm:text-[32px]">
                 Everything you need to ship fast
               </h2>
-              <p className="mt-4 text-base text-zinc-600">
+              <p className="mt-4 text-base text-base-content/70">
                 Stop reinventing the wheel. Focus on what makes your product unique.
               </p>
             </div>
-            <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50">
+            <div className="overflow-hidden rounded-2xl border border-base-content/10 bg-base-200">
               <Image src={"https://www.tinyshots.app/landing/quick-access.webp"}
                 alt="Quick access"
                 width={400}

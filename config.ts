@@ -3,8 +3,9 @@ import themes from "daisyui/theme/object";
 const config = {
   // REQUIRED
   appName: "VectorFast",
+  appTagline: "From Vibe to Vector. Instantly.",
   // REQUIRED: a short description of your app for SEO tags (can be overwritten)
-  appDescription: "",
+  appDescription: "Generate custom AI mascots and vector graphics. Export production-ready icon bundles for iOS, Mac, and Android in seconds. Built for indie hackers who move fast.",
   // REQUIRED (no https://, not trailing slash /, just the domain name)
   domainName: "",
 
@@ -49,9 +50,10 @@ const config = {
     callbackUrl: "/dashboard",
   },
 
-  // DaisyUI theme to use (light, dark, cupcake, bumblebee, emerald, etc.)
+  // DaisyUI theme to use (light, dark, vectorfast, cupcake, bumblebee, emerald, etc.)
   // See full list: https://daisyui.com/docs/themes/
-  theme: "light",
+  // Custom "vectorfast" theme is a dark theme inspired by DataFast
+  theme: "vectorfast",
   // Available themes from daisyUI
   themes: themes,
 } as const;

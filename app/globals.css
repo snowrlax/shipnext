@@ -1,11 +1,55 @@
 @import "tailwindcss";
 @plugin "daisyui" {
-  themes: light --default, dark --prefersdark;
+  themes: vectorfast --default;
 }
 
 @theme inline {
   --font-sans: var(--font-gabarito);
   --font-mono: var(--font-geist-mono);
+
+  /* DataFast-inspired coral accent */
+  --color-coral: #e78468;
+  --color-coral-hover: #d9735a;
+}
+
+/* Custom dark theme inspired by DataFast */
+[data-theme="vectorfast"] {
+  /* Base colors - deep dark backgrounds */
+  --color-base-100: #0f0f12;
+  --color-base-200: #16161a;
+  --color-base-300: #1e1e24;
+  --color-base-content: #e4e4e7;
+
+  /* Neutral for surfaces and layering */
+  --color-neutral: #27272a;
+  --color-neutral-content: #fafafa;
+
+  /* Primary - coral/orange accent like DataFast */
+  --color-primary: #e78468;
+  --color-primary-content: #0f0f12;
+
+  /* Secondary - muted purple/slate */
+  --color-secondary: #6366f1;
+  --color-secondary-content: #fafafa;
+
+  /* Accent - teal for variety */
+  --color-accent: #2dd4bf;
+  --color-accent-content: #0f0f12;
+
+  /* Info/Success/Warning/Error states */
+  --color-info: #38bdf8;
+  --color-info-content: #0f0f12;
+  --color-success: #4ade80;
+  --color-success-content: #0f0f12;
+  --color-warning: #fbbf24;
+  --color-warning-content: #0f0f12;
+  --color-error: #f87171;
+  --color-error-content: #0f0f12;
+
+  /* Rounded corners like DataFast */
+  --rounded-box: 1.25rem;
+  --rounded-btn: 0.75rem;
+  --rounded-badge: 0.5rem;
 }
 
 @utility layout {
@@ -13,4 +57,16 @@
   width: 90%;
   margin-left: auto;
   margin-right: auto;
+}
+
+/* Subtle glass effect for headers/cards */
+@utility glass-dark {
+  background: rgba(22, 22, 26, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Subtle border utility */
+@utility border-subtle {
+  border-color: rgba(255, 255, 255, 0.05);
 }
