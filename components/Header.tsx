@@ -15,8 +15,8 @@ export default async function Header() {
   const session = await auth();
 
   return (
-    <header className="sticky top-0 z-40 w-full">
-      <nav className="fixed top-0 z-50 w-full border-b border-base-content/5 bg-base-100/80 backdrop-blur-xl">
+    <header className="top-0 z-40 w-full">
+      <nav className="z-50 w-full border-b border-base-content/5 bg-base-100/80 backdrop-blur-xl">
         <SectionWrapper className="navbar h-14">
           {/* Left: hamburger (mobile) + logo */}
           <div className="navbar-start">
@@ -145,9 +145,6 @@ export default async function Header() {
                 <div className="hidden lg:flex">
                   <ButtonSignIn />
                 </div>
-                <Link href="#pricing" className="btn btn-primary btn-sm hidden lg:flex">
-                  Get Started
-                </Link>
               </>
             )}
           </div>

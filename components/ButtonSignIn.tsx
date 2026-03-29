@@ -3,7 +3,7 @@ import config from "@/config";
 
 export default function ButtonSignIn() {
   return (
-    <Link href={config.auth.loginUrl} className="btn btn-primary btn-sm">
+    <Link href={config.auth.loginUrl} className="btn btn-ghost btn-sm">
       Sign In
     </Link>
   );

@@ -3,7 +3,7 @@ import themes from "daisyui/theme/object";
 const config = {
   // REQUIRED
   appName: "VectorFast",
-  appTagline: "From Vibe",
+  appTagline: "Go from Vibe",
   appTagSubline: "to Vector.",
   appTaglineHighlight: "Instantly.",
   // REQUIRED: a short description of your app for SEO tags (can be overwritten)

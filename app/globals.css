@@ -1,4 +1,5 @@
 @import "tailwindcss";
+
 @plugin "daisyui" {
   themes: vectorfast --default;
 }
@@ -26,7 +27,7 @@
 
   /* Primary - coral/orange accent like DataFast */
   --color-primary: #e78468;
-  --color-primary-content: #0f0f12;
+  --color-primary-content: #ffffff;
 
   /* Secondary - muted purple/slate */
   --color-secondary: #6366f1;
@@ -69,4 +70,45 @@
 /* Subtle border utility */
 @utility border-subtle {
   border-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Remove daisyUI button focus ring and active border */
+.btn {
+  border-radius: var(--rounded-btn);
+  transition: all 0.1s ease-in-out;
+}
+
+.btn:focus,
+.btn:focus-visible,
+.btn:active {
+  outline: none;
+  box-shadow: none;
+  border-color: transparent;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* btn-primary customizations */
+[data-theme="vectorfast"] .btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-primary-content);
+  border: none;
+  font-weight: 600;
+}
+
+[data-theme="vectorfast"] .btn-primary:hover {
+  background-color: var(--color-coral-hover);
+}
+
+/* btn-ghost customizations */
+[data-theme="vectorfast"] .btn-ghost {
+  background-color: transparent;
+  color: var(--color-base-content);
+}
+
+[data-theme="vectorfast"] .btn-ghost:hover {
+  background-color: rgba(231, 132, 104, 0.08);
+  color: var(--color-primary-content);
 }
