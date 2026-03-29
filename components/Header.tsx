@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import content from "@/content";
 import config from "@/config";
 import { auth, signOut } from "@/auth";
 import ButtonSignIn from "@/components/ButtonSignIn";
@@ -93,7 +94,7 @@ export default async function Header() {
                   clipRule="evenodd"
                 />
               </svg>
-              {config.appName}
+              {content.appName}
             </Link>
           </div>
 

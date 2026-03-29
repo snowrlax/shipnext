@@ -1,20 +1,4 @@
-const faqs = [
-  {
-    question: "What do I get exactly?",
-    answer:
-      "You get a fully configured Next.js boilerplate with authentication, payments, emails, and database — ready to customize and deploy.",
-  },
-  {
-    question: "Can I get a refund?",
-    answer:
-      "Yes! If you are not satisfied, contact us within 7 days for a full refund.",
-  },
-  {
-    question: "I have another question",
-    answer:
-      "Reach out to us via the support email and we will get back to you as soon as possible.",
-  },
-] as const;
+import content from "@/content";
 
 export default function FAQ() {
   return (
@@ -24,7 +8,7 @@ export default function FAQ() {
           Frequently Asked Questions
         </h2>
         <div className="space-y-2">
-          {faqs.map((faq, i) => (
+          {content.faqs.questions.map((faq, i) => (
             <div key={faq.question} className="collapse collapse-arrow bg-base-200">
               <input
                 type="radio"

@@ -44,13 +44,15 @@ components/       → Reusable React components
 libs/             → Service wrappers (Stripe, Mailgun, MongoDB client)
 models/           → Mongoose schemas and models
 hooks/            → Custom React hooks (client-side)
-config.ts         → Central app config (Stripe plans, Mailgun, auth, daisyUI theme)
+config.ts         → App config (Stripe plans, Mailgun, auth, daisyUI theme)
+content.ts        → Static content (marketing copy, taglines, feature steps)
 .env.local        → Secrets (copy from .env.example, never committed)
 .env.example      → Template for required env vars (committed)
 ```
 
 ## Key Files
 
-- **`config.ts`** — All app settings: `appName`, `stripe.plans[]`, `mailgun`, `auth.loginUrl`, `auth.callbackUrl`, `theme`. Import as `@/config`.
+- **`config.ts`** — App configuration: `stripe.plans[]`, `mailgun`, `auth.loginUrl`, `auth.callbackUrl`, `theme`. Import as `@/config`.
+- **`content.ts`** — Static content: `appName`, `appTagline`, `appDescription`, `featurelisticleSteps`. Import as `@/content`.
 - **`app/globals.css`** — `@import "tailwindcss"` + `@theme inline {}` block for design tokens. Dark mode via `prefers-color-scheme`.
 - **`.env.local`** — `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `GOOGLE_ID`, `GOOGLE_SECRET`, `EMAIL_SERVER`, `MAILGUN_API_KEY`, `MONGODB_URI`, `STRIPE_PUBLIC_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`
