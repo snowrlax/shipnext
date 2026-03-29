@@ -3,7 +3,9 @@ import themes from "daisyui/theme/object";
 const config = {
   // REQUIRED
   appName: "VectorFast",
-  appTagline: "From Vibe to Vector. Instantly.",
+  appTagline: "From Vibe",
+  appTagSubline: "to Vector.",
+  appTaglineHighlight: "Instantly.",
   // REQUIRED: a short description of your app for SEO tags (can be overwritten)
   appDescription: "Generate custom AI mascots and vector graphics. Export production-ready icon bundles for iOS, Mac, and Android in seconds. Built for indie hackers who move fast.",
   // REQUIRED (no https://, not trailing slash /, just the domain name)
