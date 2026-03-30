@@ -40,7 +40,7 @@ const config = {
   // NextAuth authentication
   auth: {
     // login page path
-    loginUrl: "/api/auth/signin",
+    loginUrl: "/login",
     // callback page path after login
     callbackUrl: "/dashboard",
   },

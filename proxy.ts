@@ -1,7 +1,7 @@
 import { auth } from "@/auth";
 import { NextResponse } from "next/server";
 
-const publicPaths = ["/", "/api/auth", "/api"];
+const publicPaths = ["/", "/login", "/api/auth", "/api"];
 
 export default auth((req) => {
   const { pathname } = req.nextUrl;
@@ -10,9 +10,16 @@ export default auth((req) => {
   );
 
   if (!req.auth && !isPublic) {
-    const signInUrl = new URL("/api/auth/signin", req.url);
-    signInUrl.searchParams.set("callbackUrl", req.nextUrl.href);
-    return NextResponse.redirect(signInUrl);
+    const loginUrl = new URL("/login", req.url);
+    loginUrl.searchParams.set(
+      "callbackUrl",
+      req.nextUrl.pathname + req.nextUrl.search
+    );
+    return NextResponse.redirect(loginUrl);
+  }
+
+  if (req.auth && pathname === "/login") {
+    return NextResponse.redirect(new URL("/dashboard", req.url));
   }
 
   return NextResponse.next();

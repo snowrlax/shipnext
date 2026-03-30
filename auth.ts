@@ -11,6 +11,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       clientSecret: process.env.GOOGLE_SECRET,
     }),
   ],
+  pages: { signIn: "/login" },
   session: { strategy: "database" },
   callbacks: {
     async signIn({ user, account, profile }) {

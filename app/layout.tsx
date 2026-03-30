@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Gabarito } from "next/font/google";
 import { Geist_Mono } from "next/font/google";
+import AuthProvider from "@/components/AuthProvider";
 import "./globals.css";
 
 const gabarito = Gabarito({
@@ -31,7 +32,9 @@ export default function RootLayout({
       data-theme="vectorfast"
       className={`${gabarito.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-base-100 text-base-content">{children}</body>
+      <body className="min-h-full flex flex-col bg-base-100 text-base-content">
+        <AuthProvider>{children}</AuthProvider>
+      </body>
     </html>
   );
 }
