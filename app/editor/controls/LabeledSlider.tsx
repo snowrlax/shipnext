@@ -23,7 +23,7 @@ export function LabeledSlider<T extends string>({
       <label className="text-sm font-medium text-base-content/70">{label}</label>
       <input
         type="range"
-        className="range range-xs range-primary w-full"
+        className="range range-primary w-full"
         value={currentIndex}
         min={0}
         max={options.length - 1}
