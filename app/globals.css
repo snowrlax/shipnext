@@ -47,10 +47,15 @@
   --color-error: #f87171;
   --color-error-content: #0f0f12;
 
-  /* Rounded corners like DataFast */
-  --rounded-box: 1.25rem;
-  --rounded-btn: 0.75rem;
-  --rounded-badge: 0.5rem;
+  /* Shape tokens (daisyUI v5) */
+  --radius-selector: 0.15rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
 }
 
 @utility layout {
@@ -115,10 +120,8 @@
 
 /* Canvas checkerboard grid background */
 @utility canvas-grid-bg {
-  background-image: repeating-conic-gradient(
-    var(--color-base-300) 0% 25%,
-    var(--color-base-200) 0% 50%
-  );
+  background-image: repeating-conic-gradient(var(--color-base-300) 0% 25%,
+      var(--color-base-200) 0% 50%);
   background-size: 20px 20px;
 }
 
@@ -172,6 +175,7 @@
 .custom-color-picker .react-colorful {
   border-radius: var(--rounded-btn);
 }
+
 
 /* Thin scrollbar for sidebar */
 .scrollbar-thin {

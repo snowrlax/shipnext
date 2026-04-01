@@ -29,7 +29,7 @@ export function SliderControl({
       </div>
       <input
         type="range"
-        className="range range-xs range-primary w-full"
+        className="range range-primary w-full"
         value={value}
         min={min}
         max={max}
