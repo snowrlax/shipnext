@@ -137,7 +137,7 @@ export function ColorPickerControl({
 
       {/* Alpha Slider */}
       <div
-        className="relative rounded-full h-5"
+        className="relative rounded-full h-3"
         style={{ background: checkerboard }}
       >
         <input

@@ -9,25 +9,25 @@ export function Sidebar() {
   const setActiveTab = useLogoStore((s) => s.setActiveTab);
 
   return (
-    <div className="w-80 border-r border-base-content/10 bg-base-100 flex flex-col h-full shrink-0">
-      <div role="tablist" className="tabs tabs-bordered">
+    <div className="w-100 border-r border-base-content/10 bg-base-100 flex h-full shrink-0">
+      <div role="tablist" className="tabs border-r border-base-content/10 flex flex-col items-start p-2">
         <button
           role="tab"
-          className={`tab ${activeTab === "icon" ? "tab-active" : ""}`}
+          className={`tab btn btn-ghost ${activeTab === "icon" ? "tab-active" : ""}`}
           onClick={() => setActiveTab("icon")}
         >
           Icon
         </button>
         <button
           role="tab"
-          className={`tab ${activeTab === "background" ? "tab-active" : ""}`}
+          className={`tab btn btn-ghost ${activeTab === "background" ? "tab-active" : ""}`}
           onClick={() => setActiveTab("background")}
         >
           Background
         </button>
       </div>
 
-      <div className="flex-1 overflow-y-auto scrollbar-thin">
+      <div className="flex-1 overflow-y-auto scrollbar-thin px-2">
         {activeTab === "icon" && <IconTab />}
         {activeTab === "background" && <BackgroundTab />}
       </div>

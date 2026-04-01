@@ -12,7 +12,7 @@ export function TopBar({ onExport, exporting }: TopBarProps) {
   const { undo, redo, canUndo, canRedo } = useUndoRedo();
 
   return (
-    <div className="h-14 border-b border-base-content/10 bg-base-100 flex items-center justify-between px-4">
+    <div className="h-16 border-b border-base-content/10 bg-base-100 flex items-center justify-between px-4">
       <div className="flex items-center gap-2">
         <span className="text-lg font-bold text-base-content tracking-tight">VectorFast</span>
       </div>

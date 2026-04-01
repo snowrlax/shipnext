@@ -12,7 +12,7 @@ export function Canvas({ logoRef }: CanvasProps) {
   const { padding } = useLogoStore();
 
   return (
-    <div className="canvas-grid-bg w-full flex-1 flex justify-center">
+    <div className="canvas-grid-bg w-full h-screen flex justify-center">
       <div className="mx-auto py-16">
         <div className="outline-2 outline-dashed outline-[#9C92AC20] hover:outline-[#9C92AC50] bg-[#9C92AC15] hover:bg-[#9C92AC25] duration-100 overflow-hidden">
           <div
