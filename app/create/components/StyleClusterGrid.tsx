@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { STYLE_CLUSTERS } from "../constants";
+import { FormSection } from "@/components/ui/FormSection";
 
 const ICON_MAP: Record<string, LucideIcon> = {
   SmilePlus,
@@ -35,11 +36,7 @@ export default function StyleClusterGrid({
   onSelect,
 }: StyleClusterGridProps) {
   return (
-    <div className="space-y-2">
-      <label className="text-sm font-medium text-base-content/70">
-        Pick a style
-      </label>
-
+    <FormSection label="Pick a style">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {STYLE_CLUSTERS.map((cluster) => {
           const Icon = ICON_MAP[cluster.icon];
@@ -78,6 +75,6 @@ export default function StyleClusterGrid({
           );
         })}
       </div>
-    </div>
+    </FormSection>
   );
 }

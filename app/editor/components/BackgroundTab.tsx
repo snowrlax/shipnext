@@ -4,6 +4,9 @@ import { useLogoStore } from "@/store/useLogoStore";
 import { SliderControl } from "../controls/SliderControl";
 import { LabeledSlider } from "../controls/LabeledSlider";
 import { ColorPickerControl } from "../controls/ColorPickerControl";
+import { FormSection } from "@/components/ui/FormSection";
+import { SectionDivider } from "@/components/ui/SectionDivider";
+import { TogglePills } from "@/components/ui/TogglePills";
 import type { BgType, ShadowPreset } from "@/store/types";
 
 const SHADOW_OPTIONS: { value: ShadowPreset; label: string }[] = [
@@ -43,22 +46,15 @@ export function BackgroundTab() {
   return (
     <div className="p-3 space-y-4">
       {/* Background Type */}
-      <div className="space-y-2">
-        <label className="text-sm font-medium text-base-content/70">Background</label>
-        <div className="flex gap-1.5">
-          {BG_TYPES.map((type) => (
-            <button
-              key={type.value}
-              onClick={() => setBgType(type.value)}
-              className={`btn btn-sm flex-1 ${
-                bgType === type.value ? "btn-primary" : "btn-ghost"
-              }`}
-            >
-              {type.label}
-            </button>
-          ))}
-        </div>
-      </div>
+      <FormSection label="Background">
+        <TogglePills
+          mode="single"
+          layout="row"
+          options={BG_TYPES}
+          selected={bgType}
+          onChange={setBgType}
+        />
+      </FormSection>
 
       {/* Conditional Color Controls */}
       {bgType === "solid" && (
@@ -93,7 +89,7 @@ export function BackgroundTab() {
       )}
 
       {/* Shape Controls */}
-      <div className="divider text-base-content/30 text-xs">Shape</div>
+      <SectionDivider label="Shape" />
 
       <SliderControl
         label="Corner Radius"

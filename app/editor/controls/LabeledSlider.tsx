@@ -1,5 +1,7 @@
 "use client";
 
+import { FormSection } from "@/components/ui/FormSection";
+
 interface LabeledSliderProps<T extends string> {
   label: string;
   options: { value: T; label: string }[];
@@ -19,8 +21,7 @@ export function LabeledSlider<T extends string>({
   const currentIndex = index === -1 ? 0 : index;
 
   return (
-    <div className="space-y-2">
-      <label className="text-sm font-medium text-base-content/70">{label}</label>
+    <FormSection label={label}>
       <input
         type="range"
         className="range range-primary w-full"
@@ -47,6 +48,6 @@ export function LabeledSlider<T extends string>({
           </button>
         ))}
       </div>
-    </div>
+    </FormSection>
   );
 }

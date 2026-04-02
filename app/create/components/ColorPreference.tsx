@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ColorPickerControl } from "@/app/editor/controls/ColorPickerControl";
+import { FormSection } from "@/components/ui/FormSection";
 import { COLOR_DEFAULTS } from "../constants";
 import type { IntakePayload } from "../page";
 
@@ -78,11 +79,7 @@ export default function ColorPreference({
   };
 
   return (
-    <div className="space-y-2">
-      <label className="text-sm font-medium text-base-content/70">
-        Color preference
-      </label>
-
+    <FormSection label="Color preference">
       <div className="space-y-2">
         {COLOR_MODES.map((opt) => {
           const isActive = preference.mode === opt.mode;
@@ -185,6 +182,6 @@ export default function ColorPreference({
           );
         })}
       </div>
-    </div>
+    </FormSection>
   );
 }

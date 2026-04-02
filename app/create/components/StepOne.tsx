@@ -2,6 +2,7 @@
 
 import { DESCRIPTION_MIN, DESCRIPTION_MAX } from "../constants";
 import type { IntakePayload } from "../page";
+import { FormSection } from "@/components/ui/FormSection";
 import PersonalityPills from "./PersonalityPills";
 import ImageDropzone from "./ImageDropzone";
 
@@ -33,10 +34,7 @@ export default function StepOne({
       </div>
 
       {/* Product Description */}
-      <div className="space-y-2">
-        <label className="text-sm font-medium text-base-content/70">
-          Describe your product
-        </label>
+      <FormSection label="Describe your product">
         <textarea
           className="textarea textarea-bordered bg-base-200 w-full resize-none"
           rows={4}
@@ -59,7 +57,7 @@ export default function StepOne({
             {descLength} / {DESCRIPTION_MAX}
           </span>
         </div>
-      </div>
+      </FormSection>
 
       {/* Reference Images (stubbed) */}
       <ImageDropzone

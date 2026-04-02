@@ -7,6 +7,7 @@ import { iconNames, filterIcons } from "@/app/editor/helpers/iconList";
 import type { IconName } from "@/app/editor/helpers/iconList";
 import { SliderControl } from "../controls/SliderControl";
 import { ColorPickerControl } from "../controls/ColorPickerControl";
+import { SectionDivider } from "@/components/ui/SectionDivider";
 
 const DEFAULT_DISPLAY_COUNT = 100;
 
@@ -80,7 +81,7 @@ export function IconTab() {
       )}
 
       {/* Style Controls */}
-      <div className="divider text-base-content/30 text-xs">Style</div>
+      <SectionDivider label="Style" />
 
       <SliderControl
         label="Size"

@@ -1,6 +1,7 @@
 "use client";
 
 import { ImagePlus } from "lucide-react";
+import { FormSection } from "@/components/ui/FormSection";
 import type { IntakePayload } from "../page";
 
 interface ImageDropzoneProps {
@@ -16,12 +17,14 @@ export default function ImageDropzone({ images, onChange }: ImageDropzoneProps) 
   // TODO: Add optional "What do you like about these?" note field
 
   return (
-    <div className="space-y-2">
-      <label className="text-sm font-medium text-base-content/70">
-        Reference images{" "}
-        <span className="text-base-content/30 font-normal">(optional)</span>
-      </label>
-
+    <FormSection
+      label={
+        <>
+          Reference images{" "}
+          <span className="text-base-content/30 font-normal">(optional)</span>
+        </>
+      }
+    >
       <div className="border-2 border-dashed border-base-content/10 rounded-xl p-6 flex flex-col items-center justify-center gap-2 text-center">
         <ImagePlus size={32} className="text-base-content/20" />
         <p className="text-sm text-base-content/30">
@@ -31,6 +34,6 @@ export default function ImageDropzone({ images, onChange }: ImageDropzoneProps) 
           Coming soon
         </span>
       </div>
-    </div>
+    </FormSection>
   );
 }

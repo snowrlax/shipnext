@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
+import { SectionDivider } from "@/components/ui/SectionDivider";
 import type { IntakePayload } from "../page";
 import StyleClusterGrid from "./StyleClusterGrid";
 import ColorPreference from "./ColorPreference";
@@ -44,7 +45,7 @@ export default function StepTwo({
         onSelect={(id) => onUpdate({ ...payload, style_cluster: id })}
       />
 
-      <div className="divider text-base-content/30 text-xs">Colors</div>
+      <SectionDivider label="Colors" />
 
       {/* Color Preference */}
       <ColorPreference

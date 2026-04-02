@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { HexColorPicker } from "react-colorful";
 import { hexToRgb, rgbToHex, rgbToHsv, hsvToRgb } from "@/app/editor/helpers/colors";
+import { FormSection } from "@/components/ui/FormSection";
 
 interface ColorPickerControlProps {
   label: string;
@@ -111,9 +112,7 @@ export function ColorPickerControl({
     "repeating-conic-gradient(#ccc 0% 25%, white 0% 50%) 0 0 / 8px 8px";
 
   return (
-    <div className="space-y-2">
-      <label className="text-sm font-medium text-base-content/70">{label}</label>
-
+    <FormSection label={label}>
       {/* 2D Saturation/Value Picker */}
       <div className="custom-color-picker">
         <HexColorPicker
@@ -211,6 +210,6 @@ export function ColorPickerControl({
           <span className="text-[10px] text-base-content/50 uppercase">A</span>
         </div>
       </div>
-    </div>
+    </FormSection>
   );
 }
