@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import StepIndicator from "./components/StepIndicator";
 import StepOne from "./components/StepOne";
 import StepTwo from "./components/StepTwo";
 
@@ -41,23 +42,27 @@ export default function CreatePage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4">
-      {step === 1 && (
-        <StepOne
-          payload={payload}
-          onUpdate={setPayload}
-          onContinue={() => setStep(2)}
-        />
-      )}
-      {step === 2 && (
-        <StepTwo
-          payload={payload}
-          onUpdate={setPayload}
-          onBack={() => setStep(1)}
-          onSubmit={() => {
-            // TODO: POST /api/sessions -> navigate to loading/canvas
-          }}
-        />
-      )}
+      <div className="w-full max-w-2xl space-y-8">
+        <StepIndicator currentStep={step} />
+
+        {step === 1 && (
+          <StepOne
+            payload={payload}
+            onUpdate={setPayload}
+            onContinue={() => setStep(2)}
+          />
+        )}
+        {step === 2 && (
+          <StepTwo
+            payload={payload}
+            onUpdate={setPayload}
+            onBack={() => setStep(1)}
+            onSubmit={() => {
+              // TODO: POST /api/sessions -> navigate to loading/canvas
+            }}
+          />
+        )}
+      </div>
     </div>
   );
 }

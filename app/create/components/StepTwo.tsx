@@ -1,6 +1,10 @@
 "use client";
 
+import { useState } from "react";
+import { Loader2 } from "lucide-react";
 import type { IntakePayload } from "../page";
+import StyleClusterGrid from "./StyleClusterGrid";
+import ColorPreference from "./ColorPreference";
 
 interface StepTwoProps {
   payload: IntakePayload;
@@ -9,28 +13,67 @@ interface StepTwoProps {
   onSubmit: () => void;
 }
 
-export default function StepTwo({ payload, onUpdate, onBack, onSubmit }: StepTwoProps) {
-  const canSubmit =
-    payload.style_cluster !== "" &&
-    payload.color_preference.mode !== undefined;
+export default function StepTwo({
+  payload,
+  onUpdate,
+  onBack,
+  onSubmit,
+}: StepTwoProps) {
+  const [submitting, setSubmitting] = useState(false);
+  const canSubmit = payload.style_cluster !== "";
+
+  const handleSubmit = () => {
+    setSubmitting(true);
+    onSubmit();
+  };
 
   return (
-    <div className="w-full max-w-2xl space-y-8">
-      <h1 className="text-2xl font-bold">Choose Your Style Direction</h1>
+    <div className="space-y-8">
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight">
+          Choose Your Style Direction
+        </h1>
+        <p className="text-sm text-base-content/50 mt-1">
+          Pick a visual style and color palette for your logo.
+        </p>
+      </div>
 
-      {/* TODO: Style cluster grid (8 cards, single select) */}
-      {/* TODO: Color preference (3 options) */}
+      {/* Style Cluster Grid */}
+      <StyleClusterGrid
+        selected={payload.style_cluster}
+        onSelect={(id) => onUpdate({ ...payload, style_cluster: id })}
+      />
 
+      <div className="divider text-base-content/30 text-xs">Colors</div>
+
+      {/* Color Preference */}
+      <ColorPreference
+        preference={payload.color_preference}
+        onChange={(pref) => onUpdate({ ...payload, color_preference: pref })}
+      />
+
+      {/* Navigation */}
       <div className="flex justify-between">
-        <button className="btn btn-ghost" onClick={onBack}>
+        <button
+          className="btn btn-ghost"
+          onClick={onBack}
+          disabled={submitting}
+        >
           Back
         </button>
         <button
           className="btn btn-primary"
-          disabled={!canSubmit}
-          onClick={onSubmit}
+          disabled={!canSubmit || submitting}
+          onClick={handleSubmit}
         >
-          Generate My Logo
+          {submitting ? (
+            <>
+              <Loader2 size={16} className="animate-spin" />
+              Generating...
+            </>
+          ) : (
+            "Generate My Logo"
+          )}
         </button>
       </div>
     </div>

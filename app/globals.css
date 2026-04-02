@@ -200,3 +200,26 @@
   background-color: var(--color-base-300);
   border-radius: 9999px;
 }
+
+/* Shake animation for personality pill overflow */
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  20%,
+  60% {
+    transform: translateX(-1px);
+  }
+
+  40%,
+  80% {
+    transform: translateX(1px);
+  }
+}
+
+.animate-shake {
+  animation: shake 0.3s ease-in-out;
+}
