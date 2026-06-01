@@ -45,12 +45,12 @@ When combining daisyUI classes with Tailwind utilities, follow this order:
 Override daisyUI defaults by scoping to the theme selector in `globals.css`:
 
 ```css
-[data-theme="vectorfast"] .btn-primary {
+[data-theme="shipnext"] .btn-primary {
   background-color: var(--color-primary);
   color: var(--color-primary-content);
 }
 
-[data-theme="vectorfast"] .btn-primary:hover {
+[data-theme="shipnext"] .btn-primary:hover {
   background-color: var(--color-coral-hover);
 }
 ```
@@ -75,7 +75,7 @@ For behavior that applies across all themes:
 - Define all overrides in `globals.css`, never in component files
 - Use CSS custom properties from the theme block, not hardcoded values
 - Never use `!important` to override daisyUI styles
-- Always test in the target theme (`vectorfast`)
+- Always test in the target theme (`shipnext`)
 
 ## Custom utilities
 

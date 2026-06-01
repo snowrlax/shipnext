@@ -14,13 +14,33 @@ const config = {
       {
         priceId:
           process.env.NODE_ENV === "development"
-            ? "price_dev_example"
-            : "price_prod_example",
+            ? "price_dev_starter"
+            : "price_prod_starter",
         name: "Starter",
-        description: "",
-        price: 0,
-        priceAnchor: 0,
-        features: [{ name: "" }],
+        description: "Perfect for side projects",
+        price: 9,
+        priceAnchor: 19,
+        features: [
+          { name: "All core features" },
+          { name: "Up to 1,000 users" },
+          { name: "Community support" },
+        ],
+      },
+      {
+        priceId:
+          process.env.NODE_ENV === "development"
+            ? "price_dev_pro"
+            : "price_prod_pro",
+        name: "Pro",
+        description: "For growing businesses",
+        price: 49,
+        priceAnchor: 99,
+        features: [
+          { name: "Everything in Starter" },
+          { name: "Unlimited users" },
+          { name: "Priority support" },
+          { name: "Advanced analytics" },
+        ],
       },
     ],
   },
@@ -30,11 +50,11 @@ const config = {
     // subdomain to use when sending emails, if you don't have a subdomain, just remove it
     subdomain: "mg",
     // email address to send from (eg: "support@yourdomain.com")
-    fromNoReply: `noreply@mg.yourdomain.com`,
+    fromNoReply: `ShipNext <noreply@mg.example.com>`,
     // email address to forward support emails to (eg: "support@yourdomain.com")
-    fromAdmin: `support@mg.yourdomain.com`,
+    fromAdmin: `ShipNext Team <team@mg.example.com>`,
     // email used in the "reply-to" header of support emails
-    supportEmail: "support@yourdomain.com",
+    supportEmail: "support@example.com",
   },
 
   // NextAuth authentication
@@ -45,10 +65,10 @@ const config = {
     callbackUrl: "/dashboard",
   },
 
-  // DaisyUI theme to use (light, dark, vectorfast, cupcake, bumblebee, emerald, etc.)
+  // DaisyUI theme to use (light, dark, shipnext, cupcake, bumblebee, emerald, etc.)
   // See full list: https://daisyui.com/docs/themes/
-  // Custom "vectorfast" theme is a dark theme inspired by DataFast
-  theme: "vectorfast",
+  // Custom "shipnext" theme is a dark theme with coral accents
+  theme: "shipnext",
   // Available themes from daisyUI
   themes: themes,
 } as const;

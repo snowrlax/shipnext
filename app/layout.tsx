@@ -17,8 +17,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "VectorFast",
-  description: "Build your SaaS faster than ever",
+  title: "ShipNext",
+  description: "Ship your SaaS in days, not weeks",
 };
 
 export default function RootLayout({
@@ -29,7 +29,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="vectorfast"
+      data-theme="shipnext"
       className={`${gabarito.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-base-100 text-base-content">

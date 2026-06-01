@@ -48,12 +48,12 @@ export default async function DashboardPage() {
 
       {/* Placeholder Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {["Projects", "Exports", "Usage"].map((title) => (
+        {["Projects", "Activity", "Settings"].map((title) => (
           <div key={title} className="card glass-dark border border-subtle">
             <div className="card-body">
               <h3 className="card-title text-base">{title}</h3>
-              <p className="text-3xl font-bold text-primary">0</p>
-              <p className="text-xs text-base-content/40">Coming soon</p>
+              <p className="text-3xl font-bold text-primary">—</p>
+              <p className="text-xs text-base-content/40">Add your content here</p>
             </div>
           </div>
         ))}
